@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--
    <h1>Alburt's training plan: <b>every muscle</b>, every part</h1>
    <p>Push, Pull and Legs once a week, cardio in between, and a 2 km run every day. Every photo switches between the start and end of the movement, so you can see exactly how it goes.</p>
    <div class="stats">
-    <div>36<small>exercises</small></div>
+    <div>41<small>exercises</small></div>
     <div>3<small>lifting days</small></div>
     <div>14<small>km run a week</small></div>
     <div>0.5 kg<small>max loss a week</small></div>
@@ -125,7 +125,7 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 40px;border-top:1px solid
 </style>
 <section class="sec wrap" id="coverage">
  <h2>Every part, covered</h2>
- <p>Each part of each major muscle has at least one exercise aimed at it. Tap an exercise to jump to it.</p>
+ <p>Each part of each muscle, down to the rotator cuff, serratus and neck, has at least one exercise aimed at it. Tap an exercise to jump to it.</p>
  <table class="cov"><thead><tr><th>Muscle</th><th>Part</th><th>Exercise</th></tr></thead><tbody id="cov"></tbody></table>
 </section>
 
@@ -145,10 +145,11 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 40px;border-top:1px solid
 <script>
 {
 const P={
-push:{title:"Push",sub:"chest, shoulders, triceps, abs",lead:"All three parts of the chest, front and side shoulders, all three triceps heads, upper and lower abs.",run:"Run your 2 km first at an easy pace. It's your warm-up.",ex:[
+push:{title:"Push",sub:"chest, shoulders, triceps, abs",lead:"All three parts of the chest, the serratus, front and side shoulders, all three triceps heads, upper and lower abs.",run:"Run your 2 km first at an easy pace. It's your warm-up.",ex:[
 ["Incline_Dumbbell_Press","Incline dumbbell press",["Upper chest","Front shoulders"],"3 × 8–12","Bench at about 30°. Lower the dumbbells to your upper chest, press up and slightly in."],
 ["Dumbbell_Bench_Press","Flat dumbbell press",["Middle chest","Triceps"],"3 × 8–12","Flat bench, shoulder blades squeezed together, elbows about 45° from your body."],
 ["Decline_Dumbbell_Bench_Press","Decline dumbbell press",["Lower chest"],"2 × 10–12","Bench in sit-up position with your feet hooked. Press towards your lower chest line."],
+["Pushups","Push-up plus",["Serratus anterior","Chest"],"2 × 10–15","Normal push-up, then at the top push the floor away even more so your upper back rounds slightly. That extra push trains the serratus.","Add the extra push at the top"],
 ["Dumbbell_Flyes","Flat dumbbell fly",["Inner chest","Full stretch"],"2 × 12–15","Slight bend in the elbows, open wide until you feel the stretch, hug back up."],
 ["Seated_Dumbbell_Press","Seated shoulder press",["Front shoulders"],"3 × 10","Bench upright. Press overhead without arching your lower back."],
 ["Side_Lateral_Raise","Lateral raise",["Side shoulders (width)"],"3 × 15","Lead with the elbows, stop at shoulder height, lower slowly. Light weight."],
@@ -156,13 +157,14 @@ push:{title:"Push",sub:"chest, shoulders, triceps, abs",lead:"All three parts of
 ["Tricep_Dumbbell_Kickback","Dumbbell kickback",["Triceps outer and inner heads"],"2 × 15 per arm","Upper arm still and parallel to the floor. Straighten fully and squeeze."],
 ["Crunches","Ab generator",["Upper abs"],"3 × 15","Roll up by curling your spine, not by pulling with your arms. The photo shows the same movement without the machine.","Movement shown without the machine"],
 ["Flat_Bench_Lying_Leg_Raise","Lying leg raise on the bench",["Lower abs","Hip flexors"],"3 × 12","Hold the bench behind your head. Lift your legs, then lower without touching the floor."]]},
-pull:{title:"Pull",sub:"back, biceps, forearms, obliques",lead:"Back width and thickness, all three parts of the traps, rear shoulders, lower back, both biceps heads, every forearm muscle, grip and obliques.",run:"Run your 2 km first at an easy pace. It's your warm-up.",ex:[
+pull:{title:"Pull",sub:"back, biceps, forearms, obliques",lead:"Back width and thickness, all three parts of the traps, rear shoulders, rotator cuff, lower back, both biceps heads, every forearm muscle, grip and obliques.",run:"Run your 2 km first at an easy pace. It's your warm-up.",ex:[
 ["One-Arm_Dumbbell_Row","One-arm dumbbell row",["Lats (back width)"],"3 × 10 per arm","Knee and hand on the bench. Pull the dumbbell to your hip, elbow tight to your body."],
 ["Dumbbell_Incline_Row","Chest-supported row, elbows wide",["Middle back","Rhomboids","Middle traps"],"3 × 12","Face down on the incline bench. Row with elbows flared out, squeeze your shoulder blades."],
 ["Bent-Arm_Dumbbell_Pullover","Dumbbell pullover",["Lats, stretched"],"2 × 12","Shoulders across the bench, hips low. Lower the dumbbell behind your head, pull it back over your chest."],
 ["Dumbbell_Shrug","Dumbbell shrug",["Upper traps"],"2 × 15","Shoulders straight up to your ears, hold 1 second. No rolling."],
 ["SVG_Y","Incline Y-raise",["Lower traps"],"2 × 12","Face down on the incline bench, light dumbbells, thumbs up. Raise your arms into a Y in line with your body.","Drawn illustration"],
 ["Lying_Rear_Delt_Raise","Rear delt fly",["Rear shoulders"],"3 × 15","Face down on the bench. Raise the dumbbells out to the sides, pinkies slightly up."],
+["External_Rotation","Side-lying external rotation",["Rotator cuff"],"2 × 15 per arm","Lie on your side, elbow bent 90° and pinned to your ribs. Rotate the dumbbell up, lower slowly. Very light weight (1–4 kg)."],
 ["Lower_Back_Curl","Back extension",["Lower back"],"2 × 15","Face down on the floor, arms by your sides. Lift your chest using your lower back, hold 1 second."],
 ["Incline_Dumbbell_Curl","Incline dumbbell curl",["Biceps long head (peak)"],"3 × 10","Lean back on the incline bench, arms hanging behind you. Curl without moving your elbows."],
 ["Concentration_Curls","Concentration curl",["Biceps short head"],"2 × 12 per arm","Elbow against your inner thigh. Curl up, twist your pinky up at the top."],
@@ -171,7 +173,7 @@ pull:{title:"Pull",sub:"back, biceps, forearms, obliques",lead:"Back width and t
 ["Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench","Reverse wrist curl",["Forearm top (extensors)"],"2 × 20","Same position, palms down. Lighter weight, slow."],
 ["Farmers_Walk","Farmer's hold",["Grip"],"2 × 30–45 s","Heaviest dumbbells you have. Stand tall (or walk) and hold as long as you can.","Use your dumbbells"],
 ["Russian_Twist","Russian twist with a dumbbell",["Obliques"],"3 × 20","Lean back, feet up if you can. Hold a dumbbell and rotate side to side."]]},
-legs:{title:"Legs",sub:"quads, glutes, hamstrings, calves, shins, core",lead:"Quads, inner and outer hips, all glute muscles, both ends of the hamstrings, both calf muscles, shins and deep core.",run:"Run your 2 km after lifting, or at another time today.",ex:[
+legs:{title:"Legs",sub:"quads, glutes, hamstrings, calves, shins, core, neck",lead:"Quads, inner and outer hips, all glute muscles, both ends of the hamstrings, both calf muscles, shins, deep core and neck.",run:"Run your 2 km after lifting, or at another time today.",ex:[
 ["Goblet_Squat","Goblet squat",["Quads"],"3 × 10","One dumbbell held at your chest. Sit down between your heels, chest up.","Use a dumbbell"],
 ["Split_Squat_with_Dumbbells","Bulgarian split squat",["Quads","Glutes"],"3 × 10 per leg","Back foot on the bench. Drop the back knee straight down."],
 ["Dumbbell_Rear_Lunge","Reverse lunge",["Glute max","Quads"],"2 × 10 per leg","Step backwards, lean slightly forward. Push up through the front heel."],
@@ -184,7 +186,9 @@ legs:{title:"Legs",sub:"quads, glutes, hamstrings, calves, shins, core",lead:"Qu
 ["Dumbbell_Seated_One-Leg_Calf_Raise","Seated calf raise",["Calves, lower (soleus)"],"3 × 20","Sit on the bench, dumbbell on your knee, ball of the foot on a step."],
 ["SVG_T","Tibialis raise",["Shins"],"2 × 20","Back against a wall, heels about a foot out. Lift your toes as high as you can.","Drawn illustration"],
 ["Plank","Plank",["Deep core"],"2 × 45–60 s","Straight line from head to heels. Squeeze glutes and abs."],
-["Side_Bridge","Side plank",["Obliques","Deep core"],"2 × 45 s per side","Elbow under your shoulder, hips high in a straight line."]]}
+["Side_Bridge","Side plank",["Obliques","Deep core"],"2 × 45 s per side","Elbow under your shoulder, hips high in a straight line."],
+["Isometric_Neck_Exercise_-_Front_And_Back","Neck hold, front and back",["Neck front","Neck back"],"2 × 15 s each way","Hands on your forehead, push your head forward against them without moving. Then hands behind your head and push back. Build up slowly, never jerk."],
+["Isometric_Neck_Exercise_-_Sides","Neck hold, sides",["Neck sides"],"2 × 15 s per side","Hand on the side of your head, push into it without moving your head. Gentle pressure, about half your strength at first."]]}
 };
 const CARDIO={
 tue:{title:"Cross trainer",sub:"steady cardio",lead:"45 minutes at a pace where you can still talk in short sentences. Your legs-only style at level 32 counts, as long as you can keep it up.",run:"Your 2 km run fits any time today, easy pace.",box:[["Cross trainer, steady","45 min","Even pace, legs only is fine. Log the display calories in Kinetic Duel.",[1,1,1,1,1,1,1,1,1,1,1,1]]]},
@@ -195,7 +199,8 @@ sun:{title:"Rest",sub:"recover",lead:"Muscles grow while you rest. Go for a walk
 const WEEK=[["mon","Mon","Push"],["tue","Tue","Cross"],["wed","Wed","Pull"],["thu","Thu","Row"],["fri","Fri","Legs"],["sat","Sat","Cross"],["sun","Sun","Rest"]];
 const MAP={mon:"push",wed:"pull",fri:"legs"};
 const COV=[["Chest",[["Upper","Incline dumbbell press","push"],["Middle","Flat dumbbell press","push"],["Lower","Decline dumbbell press","push"],["Inner","Flat dumbbell fly","push"]]],
-["Shoulders",[["Front","Seated shoulder press","push"],["Side","Lateral raise","push"],["Rear","Rear delt fly","pull"]]],
+["Shoulders",[["Front","Seated shoulder press","push"],["Side","Lateral raise","push"],["Rear","Rear delt fly","pull"],["Rotator cuff","Side-lying external rotation","pull"]]],
+["Serratus",[["Serratus anterior","Push-up plus","push"]]],
 ["Back",[["Lats","One-arm dumbbell row","pull"],["Middle back","Chest-supported row, elbows wide","pull"],["Lower back","Back extension","pull"]]],
 ["Traps",[["Upper","Dumbbell shrug","pull"],["Middle","Chest-supported row, elbows wide","pull"],["Lower","Incline Y-raise","pull"]]],
 ["Biceps",[["Long head","Incline dumbbell curl","pull"],["Short head","Concentration curl","pull"],["Brachialis","Hammer curl","pull"]]],
@@ -207,7 +212,8 @@ const COV=[["Chest",[["Upper","Incline dumbbell press","push"],["Middle","Flat d
 ["Hamstrings",[["Hip end","Dumbbell Romanian deadlift","legs"],["Knee end","Lying dumbbell leg curl","legs"]]],
 ["Inner thighs",[["Adductors","Sumo goblet squat","legs"]]],
 ["Calves",[["Upper","Standing calf raise","legs"],["Lower","Seated calf raise","legs"]]],
-["Shins",[["Tibialis","Tibialis raise","legs"]]]];
+["Shins",[["Tibialis","Tibialis raise","legs"]]],
+["Neck",[["Front and back","Neck hold, front and back","legs"],["Sides","Neck hold, sides","legs"]]]];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
