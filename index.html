@@ -3,259 +3,319 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alburt's training plan</title>
-<meta name="claude:search" content="A weekly gym plan with push, pull and legs days plus cardio, built for dumbbells, a bench, an ab generator, a rower and a cross trainer. Each exercise card shows photos that switch between the start and end of the movement, the muscle part it targets, sets and reps, and a tick box for today. Dark, futuristic sports look in orange and cyan, like a workout app.">
+<title>Alburt's training log</title>
+<meta name="claude:search" content="A daily gym log for a six-day push, pull and legs weights plan with a rest day. Tap a day, pick the session from a dropdown, and log weight and reps for every set, with exercise photos that switch between start and end position and last time's numbers shown. Dark, futuristic workout-app look in orange and cyan, like a training diary or lifting tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0c11;--bg2:#12151d;--card:#161a24;--line:#262c3a;--ink:#eef1f6;--mute:#9aa3b5;--hot:#ff7a1a;--ion:#33d6ff;--ok:#6ef0a0}
+:root{color-scheme:dark;--bg:#0a0c11;--bg2:#12151d;--card:#161a24;--line:#262c3a;--ink:#eef1f6;--mute:#9aa3b5;--hot:#ff7a1a;--ion:#33d6ff;--vio:#b78bff;--ok:#6ef0a0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Chakra Petch",Barlow,sans-serif;line-height:1.05;margin:0}
 a{color:var(--ion)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--ion);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ion);outline-offset:2px}
+@keyframes sw{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+@keyframes sw2{0%,38%{opacity:1}50%,88%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 85% 0%,#3a1a06 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#06303d 0%,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:34px;padding-bottom:30px}
-.hero h1{font-size:clamp(34px,6vw,52px)}
-.hero h1 b{color:var(--hot)}
-.hero p{color:var(--mute);max-width:56ch;margin:12px 0 0}
-.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px}
-.stats div{font-family:"Chakra Petch";font-size:30px;color:var(--ink)}
-.stats small{display:block;font:500 13px Barlow;color:var(--mute)}
-.heroimg{position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;border:1px solid #3b2a1d;box-shadow:0 0 0 1px #000,0 20px 60px -20px #ff7a1a66}
-.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.heroimg img+img{animation:sw 2.6s ease-in-out infinite}
-.heroimg span{position:absolute;left:12px;bottom:10px;background:#000a;padding:3px 10px;border-radius:99px;font-size:13px}
-@keyframes sw{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
-@keyframes sw2{0%,38%{opacity:1}50%,88%{opacity:0}100%{opacity:1}}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.top{background:radial-gradient(110% 120% at 90% 0%,#3a1a06 0%,transparent 55%),radial-gradient(80% 120% at 0% 100%,#06303d 0%,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;padding-top:26px;padding-bottom:18px}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.top h1 b{color:var(--hot)}
+.top p{margin:8px 0 0;color:var(--mute);max-width:52ch}
+.wk{display:flex;gap:22px;flex-wrap:wrap}
+.wk div{font:700 30px "Chakra Petch";line-height:1}
+.wk small{display:block;font:500 13px Barlow;color:var(--mute);margin-top:4px}
+#sync{font-size:13px;color:var(--mute);margin-top:6px}
 </style>
-<header class="hero">
- <div class="wrap">
-  <div>
-   <h1>Alburt's training plan: <b>every muscle</b>, every part</h1>
-   <p>Push, Pull and Legs once a week, cardio in between, and a 2 km run every day. Every photo switches between the start and end of the movement, so you can see exactly how it goes.</p>
-   <div class="stats">
-    <div>41<small>exercises</small></div>
-    <div>3<small>lifting days</small></div>
-    <div>14<small>km run a week</small></div>
-    <div>0.5 kg<small>max loss a week</small></div>
-   </div>
-  </div>
-  <div class="heroimg"><img src="img/Incline_Dumbbell_Press_0.jpg" alt="Incline dumbbell press, start"><img src="img/Incline_Dumbbell_Press_1.jpg" alt="Incline dumbbell press, top"><span>Incline dumbbell press</span></div>
- </div>
-</header>
+<header class="top"><div class="wrap">
+ <div><h1>Alburt's <b>training log</b></h1><p>Six weights days and one rest day, a 2 km run every day. Tap a day, pick what you did, log every set.</p><div id="sync">Saved on this device</div></div>
+ <div class="wk"><div id="w-lift">0<small>lifting days this week</small></div><div id="w-run">0<small>runs this week</small></div><div id="w-sets">0<small>sets this week</small></div></div>
+</div></header>
 
 <style>
-.week{position:sticky;top:0;z-index:5;background:#0a0c11ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:10px 0}
-.days button{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 4px;min-height:56px;text-align:center;line-height:1.15}
-.days b{display:block;font:700 15px "Chakra Petch"}
-.days small{font-size:12px;color:var(--mute)}
-.days button.on{border-color:var(--hot);background:#2a1608;box-shadow:0 0 18px -6px var(--hot)}
-.days button.today b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ion);margin-left:5px;vertical-align:middle}
+.cal{position:sticky;top:0;z-index:5;background:#0a0c11f0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 66px;scroll-snap-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 2px 7px;text-align:center;line-height:1.15;position:relative}
+.strip b{display:block;font:700 19px "Chakra Petch"}
+.strip small{display:block;font-size:11px;color:var(--mute)}
+.strip em{display:block;font:600 11px Barlow;font-style:normal;margin-top:3px;min-height:14px}
+.strip button.on{border-color:var(--hot);background:#2a1608;box-shadow:0 0 16px -6px var(--hot)}
+.strip button.today small{color:var(--ion)}
+.strip button.future{opacity:.55}
+.strip i{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--ion)}
+.t-push{color:var(--hot)}.t-pull{color:var(--ion)}.t-legs{color:var(--vio)}.t-rest{color:var(--ok)}
 </style>
-<nav class="week" aria-label="Days"><div class="wrap"><div class="days" id="days"></div></div></nav>
+<nav class="cal" aria-label="Days"><div class="wrap"><div class="strip" id="strip"></div></div></nav>
 
 <style>
-.day{padding:26px 0 10px}
-.dhead{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;justify-content:space-between}
-.dhead h2{font-size:clamp(30px,5vw,44px)}
-.dhead h2 em{font-style:normal;color:var(--hot)}
-.dhead p{margin:6px 0 0;color:var(--mute);max-width:62ch}
-.prog{min-width:200px;flex:0 1 260px}
-.prog div{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hot),#ffb36b);transition:width .3s}
-.prog small{color:var(--mute);font-size:13px}
-.run{margin:16px 0 0;display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,#062a35,#0d1420);border:1px solid #13495a;border-radius:14px;padding:12px 14px}
-.run b{color:var(--ion);font-family:"Chakra Petch"}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.day{padding:22px 0 8px}
+.dh{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;justify-content:space-between}
+.dh h2{font-size:clamp(28px,5vw,40px)}
+.dh h2 small{font:500 16px Barlow;color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick select{min-height:48px;padding:0 40px 0 14px;border-radius:12px;border:1px solid #4a3220;background:#1c1208 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff7a1a' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;font:600 17px Barlow;max-width:100%}
+.sug{min-height:44px;border-radius:12px;border:1px dashed #4a5468;background:transparent;padding:0 14px;color:var(--mute)}
+.sug b{color:var(--ink)}
+.focus{color:var(--mute);margin:10px 0 0;max-width:70ch}
+.run{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:linear-gradient(90deg,#062a35,#0d1420);border:1px solid #13495a;border-radius:14px;padding:10px 12px}
+.run button{min-height:44px;border-radius:11px;border:1px solid #1d5566;background:#0b2630;padding:0 16px;font-weight:600}
+.run button.on{background:var(--ion);color:#00161d;border-color:var(--ion)}
+.run label{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.run input{width:92px;min-height:44px;border-radius:10px;border:1px solid #1d5566;background:#071a21;padding:0 10px;font-size:16px}
+.bar{margin-top:14px;display:flex;align-items:center;gap:12px}
+.bar div{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hot),#ffb36b);transition:width .3s}
+.bar small{color:var(--mute);font-size:13px;white-space:nowrap}
+.empty{margin-top:18px;border:1px dashed var(--line);border-radius:16px;padding:28px 18px;text-align:center;color:var(--mute)}
+.rest{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.rest h3{font-size:22px;color:var(--ok);margin-bottom:6px}
+.rest ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card.done{border-color:#2f7a52}
-.ph{position:relative;aspect-ratio:3/2;background:#000;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.ph{position:relative;aspect-ratio:3/2;background:#000;border:0;padding:0;display:block;width:100%;cursor:pointer}
 .ph img,.ph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph img+img,.ph .end{animation:sw 2.6s ease-in-out infinite}
 .ph .start{animation:sw2 2.6s ease-in-out infinite}
 .ph.paused img+img,.ph.paused .end,.ph.paused .start{animation-play-state:paused}
 .ph .n{position:absolute;left:10px;top:10px;background:var(--hot);color:#160800;font:700 14px "Chakra Petch";width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
 .ph .tag{position:absolute;right:10px;bottom:10px;background:#000b;color:#dfe5f0;font-size:12px;padding:2px 9px;border-radius:99px}
-.body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h3{font-size:20px}
-.part{display:flex;flex-wrap:wrap;gap:6px}
-.part span{font-size:13px;border:1px solid #1d5566;color:#9eeaff;background:#0b2630;padding:1px 9px;border-radius:99px}
-.cue{color:var(--mute);margin:0;font-size:15px}
-.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
-.sets{font:700 20px "Chakra Petch";color:var(--hot)}
-.chk{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;user-select:none}
-.chk input{width:20px;height:20px;accent-color:var(--ok)}
-.done .chk{border-color:#2f7a52;color:var(--ok)}
-.cardio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
-.cbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.cbox h3{font-size:24px;margin-bottom:8px}
-.steps{display:flex;gap:3px;margin:12px 0 6px;height:34px;align-items:end}
-.steps i{flex:1;border-radius:4px;background:#1d5566}
-.steps i.h{background:var(--hot)}
+.cb{padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:20px}
+.ln{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ln span{font-size:12.5px;border:1px solid #1d5566;color:#9eeaff;background:#0b2630;padding:1px 9px;border-radius:99px}
+.ln b{font:700 16px "Chakra Petch";color:var(--hot);margin-left:auto}
+.cue{color:var(--mute);margin:0;font-size:14.5px}
+.last{font-size:13.5px;color:#ffc99e;background:#21140a;border-radius:9px;padding:5px 9px}
+.sets{display:grid;gap:6px;margin-top:2px}
+.set{display:grid;grid-template-columns:22px minmax(0,1fr) 12px minmax(0,1fr) 48px;gap:6px;align-items:center}
+.set>span{font:700 14px "Chakra Petch";color:var(--mute)}
+.set label{position:relative}
+.set input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:0 38px 0 10px;font-size:16px}
+.set label small{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mute);pointer-events:none}
+.set>i{font-style:normal;color:var(--mute);text-align:center}
+.set button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:18px}
+.set button.on{background:#174a33;border-color:#2f7a52;color:var(--ok)}
+.more{align-self:start;min-height:40px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--mute);padding:0 12px}
+textarea{width:100%;min-height:88px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:10px 12px;font-size:16px;margin-top:16px;resize:vertical}
 </style>
 <main class="wrap" id="main"></main>
 
 <style>
-.sec{padding:34px 0 10px}
-.sec h2{font-size:clamp(28px,4.5vw,40px);margin-bottom:6px}
-.sec>p{color:var(--mute);margin:0 0 16px;max-width:64ch}
+.sec{padding:34px 0 8px}
+.sec h2{font-size:clamp(26px,4.5vw,38px);margin-bottom:6px}
+.sec>p{color:var(--mute);margin:0 0 14px;max-width:66ch}
+.week6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.week6 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.week6 b{font:700 18px "Chakra Petch";display:block}
+.week6 small{color:var(--mute);font-size:13.5px}
 .cov{width:100%;border-collapse:collapse;font-size:15px}
-.cov th,.cov td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cov th,.cov td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .cov th{color:var(--mute);font-weight:500;font-size:13px}
-.cov td:first-child{font:700 16px "Chakra Petch";color:var(--hot);white-space:nowrap}
-.cov a{color:var(--ink);text-decoration:none;border-bottom:1px dashed #4a5468}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
-.rules div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.rules h3{font-size:20px;color:var(--ion);margin-bottom:8px}
+.cov td:first-child{font:700 15px "Chakra Petch";color:var(--hot)}
+.cov td small{color:var(--mute)}
+.cov span{font-size:12.5px;font-weight:600;margin-right:8px;white-space:nowrap}
+@media(max-width:600px){.cov{font-size:13.5px}.cov th,.cov td{padding:8px 4px}}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rules h3{font-size:19px;color:var(--ion);margin-bottom:6px}
 .rules ul{margin:0;padding-left:18px}
 .rules li{margin:4px 0}
-footer{color:var(--mute);font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line);margin-top:30px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font:500 13px Barlow}.stack td:empty{display:none}.cov td:first-child{padding-inline-start:0}.cov td:first-child::before{display:none}}
+footer{color:var(--mute);font-size:13px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:30px}
 </style>
-<section class="sec wrap" id="coverage">
- <h2>Every part, covered</h2>
- <p>Each part of each muscle, down to the rotator cuff, serratus and neck, has at least one exercise aimed at it. Tap an exercise to jump to it.</p>
- <table class="cov"><thead><tr><th>Muscle</th><th>Part</th><th>Exercise</th></tr></thead><tbody id="cov"></tbody></table>
+<section class="sec wrap">
+ <h2>The six sessions</h2>
+ <p>Go in this order and start again after Legs B. Take a rest day after six weights days in a row, or whenever you need one. The page suggests what's next.</p>
+ <div class="week6" id="six"></div>
 </section>
-
-<section class="sec wrap" id="rules">
+<section class="sec wrap">
+ <h2>Every part, twice where it counts</h2>
+ <p>Each part of each muscle has an exercise, and the big ones are trained in two sessions every rotation.</p>
+ <table class="cov"><thead><tr><th>Muscle</th><th>Part · exercise</th><th>Sessions</th></tr></thead><tbody id="cov"></tbody></table>
+</section>
+<section class="sec wrap">
  <h2>Rules that make it work</h2>
- <p>Training burns the calories; food and patience decide how much fat you lose and how tight your skin stays.</p>
  <div class="rules">
-  <div><h3>Weight and progress</h3><ul><li>The last 1–2 reps of each set should be hard.</li><li>Top of the rep range in every set? Go a little heavier next time.</li><li>Lower every rep slowly, 2–3 seconds, full range of motion.</li><li>Rest 60–90 seconds between sets.</li></ul></div>
-  <div><h3>Daily 2 km run</h3><ul><li>Easy pace: you can still talk. About 150 kcal a day.</li><li>Push and Pull days: run first, it's your warm-up.</li><li>Legs day: run after lifting or at another time.</li><li>Shins or knees hurt? Run every other day for a week.</li></ul></div>
-  <div><h3>Fat loss, no loose skin</h3><ul><li>Lose about 0.5 kg a week at most: eat 300–500 kcal under what you burn.</li><li>Protein 1.6–2 g per kg bodyweight a day.</li><li>Cut soda, juice, energy drinks and alcohol first.</li><li>8,000–10,000 steps a day, 7–9 hours of sleep.</li></ul></div>
-  <div><h3>Tracking</h3><ul><li>Weigh in the morning a few times a week; watch the weekly average.</li><li>Measure your waist once a week.</li><li>No loss in 2–3 weeks: eat a little less. Over 1 kg a week: eat a little more.</li><li>Post every set in Kinetic Duel.</li></ul></div>
+  <div><h3>Weight and progress</h3><ul><li>The last 1–2 reps of each set should be hard.</li><li>Hit the top of the rep range in every set? Go a little heavier next time. The orange "Last time" line shows what you did.</li><li>Lower every rep in 2–3 seconds, full range of motion.</li><li>Rest 60–90 s between sets, up to 2 min on the first exercise.</li></ul></div>
+  <div><h3>Daily 2 km run</h3><ul><li>Easy pace, you can still talk.</li><li>Weights days: run first as your warm-up.</li><li>Rest days: run, walk, nothing heavy.</li><li>Shins or knees hurt? Run every other day for a week.</li></ul></div>
+  <div><h3>Fat loss, no loose skin</h3><ul><li>Eat about 2,300–2,500 kcal a day with about 150 g protein.</li><li>Aim for 0.5–0.75 kg a week, never more than 1 kg.</li><li>Water only is perfect. Add breakfast and a protein snack.</li><li>8,000–10,000 steps a day, 7–9 hours of sleep.</li></ul></div>
+  <div><h3>Listen to your body</h3><ul><li>Very sore or weak? Take the rest day early.</li><li>Sharp pain (not muscle burn): stop and swap the exercise.</li><li>Neck holds: start at half your strength.</li><li>Post your sets in Kinetic Duel too.</li></ul></div>
  </div>
 </section>
-
-<footer class="wrap">Exercise photos: <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (public domain). Some photos show a barbell, kettlebell or machine; the card says how to do it with your own equipment. Y-raise and tibialis raise are drawn illustrations. Sharp pain (not muscle burn) means stop and swap the exercise.</footer>
+<footer class="wrap">Exercise photos: <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (public domain). Some photos show a barbell, kettlebell or machine; the card says how to do it with your own equipment. Y-raise and tibialis raise are drawn illustrations. For planks, holds and the farmer's hold, log seconds in the reps box.</footer>
 
 <script>
 {
-const P={
-push:{title:"Push",sub:"chest, shoulders, triceps, abs",lead:"All three parts of the chest, the serratus, front and side shoulders, all three triceps heads, upper and lower abs.",run:"Run your 2 km first at an easy pace. It's your warm-up.",ex:[
-["Incline_Dumbbell_Press","Incline dumbbell press",["Upper chest","Front shoulders"],"3 × 8–12","Bench at about 30°. Lower the dumbbells to your upper chest, press up and slightly in."],
-["Dumbbell_Bench_Press","Flat dumbbell press",["Middle chest","Triceps"],"3 × 8–12","Flat bench, shoulder blades squeezed together, elbows about 45° from your body."],
-["Decline_Dumbbell_Bench_Press","Decline dumbbell press",["Lower chest"],"2 × 10–12","Bench in sit-up position with your feet hooked. Press towards your lower chest line."],
-["Pushups","Push-up plus",["Serratus anterior","Chest"],"2 × 10–15","Normal push-up, then at the top push the floor away even more so your upper back rounds slightly. That extra push trains the serratus.","Add the extra push at the top"],
-["Dumbbell_Flyes","Flat dumbbell fly",["Inner chest","Full stretch"],"2 × 12–15","Slight bend in the elbows, open wide until you feel the stretch, hug back up."],
-["Seated_Dumbbell_Press","Seated shoulder press",["Front shoulders"],"3 × 10","Bench upright. Press overhead without arching your lower back."],
-["Side_Lateral_Raise","Lateral raise",["Side shoulders (width)"],"3 × 15","Lead with the elbows, stop at shoulder height, lower slowly. Light weight."],
-["Seated_Triceps_Press","Overhead triceps extension",["Triceps long head"],"3 × 12","One dumbbell in both hands. Lower it behind your head, elbows pointing up."],
-["Tricep_Dumbbell_Kickback","Dumbbell kickback",["Triceps outer and inner heads"],"2 × 15 per arm","Upper arm still and parallel to the floor. Straighten fully and squeeze."],
-["Crunches","Ab generator",["Upper abs"],"3 × 15","Roll up by curling your spine, not by pulling with your arms. The photo shows the same movement without the machine.","Movement shown without the machine"],
-["Flat_Bench_Lying_Leg_Raise","Lying leg raise on the bench",["Lower abs","Hip flexors"],"3 × 12","Hold the bench behind your head. Lift your legs, then lower without touching the floor."]]},
-pull:{title:"Pull",sub:"back, biceps, forearms, obliques",lead:"Back width and thickness, all three parts of the traps, rear shoulders, rotator cuff, lower back, both biceps heads, every forearm muscle, grip and obliques.",run:"Run your 2 km first at an easy pace. It's your warm-up.",ex:[
-["One-Arm_Dumbbell_Row","One-arm dumbbell row",["Lats (back width)"],"3 × 10 per arm","Knee and hand on the bench. Pull the dumbbell to your hip, elbow tight to your body."],
-["Dumbbell_Incline_Row","Chest-supported row, elbows wide",["Middle back","Rhomboids","Middle traps"],"3 × 12","Face down on the incline bench. Row with elbows flared out, squeeze your shoulder blades."],
-["Bent-Arm_Dumbbell_Pullover","Dumbbell pullover",["Lats, stretched"],"2 × 12","Shoulders across the bench, hips low. Lower the dumbbell behind your head, pull it back over your chest."],
-["Dumbbell_Shrug","Dumbbell shrug",["Upper traps"],"2 × 15","Shoulders straight up to your ears, hold 1 second. No rolling."],
-["SVG_Y","Incline Y-raise",["Lower traps"],"2 × 12","Face down on the incline bench, light dumbbells, thumbs up. Raise your arms into a Y in line with your body.","Drawn illustration"],
-["Lying_Rear_Delt_Raise","Rear delt fly",["Rear shoulders"],"3 × 15","Face down on the bench. Raise the dumbbells out to the sides, pinkies slightly up."],
-["External_Rotation","Side-lying external rotation",["Rotator cuff"],"2 × 15 per arm","Lie on your side, elbow bent 90° and pinned to your ribs. Rotate the dumbbell up, lower slowly. Very light weight (1–4 kg)."],
-["Lower_Back_Curl","Back extension",["Lower back"],"2 × 15","Face down on the floor, arms by your sides. Lift your chest using your lower back, hold 1 second."],
-["Incline_Dumbbell_Curl","Incline dumbbell curl",["Biceps long head (peak)"],"3 × 10","Lean back on the incline bench, arms hanging behind you. Curl without moving your elbows."],
-["Concentration_Curls","Concentration curl",["Biceps short head"],"2 × 12 per arm","Elbow against your inner thigh. Curl up, twist your pinky up at the top."],
-["Hammer_Curls","Hammer curl",["Brachialis","Brachioradialis"],"2 × 12","Palms facing each other the whole time. Builds the top of the forearm and arm thickness."],
-["Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench","Wrist curl",["Forearm underside (flexors)"],"2 × 20","Forearms on the bench, palms up. Let the dumbbell roll to your fingertips, curl all the way up."],
-["Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench","Reverse wrist curl",["Forearm top (extensors)"],"2 × 20","Same position, palms down. Lighter weight, slow."],
-["Farmers_Walk","Farmer's hold",["Grip"],"2 × 30–45 s","Heaviest dumbbells you have. Stand tall (or walk) and hold as long as you can.","Use your dumbbells"],
-["Russian_Twist","Russian twist with a dumbbell",["Obliques"],"3 × 20","Lean back, feet up if you can. Hold a dumbbell and rotate side to side."]]},
-legs:{title:"Legs",sub:"quads, glutes, hamstrings, calves, shins, core, neck",lead:"Quads, inner and outer hips, all glute muscles, both ends of the hamstrings, both calf muscles, shins, deep core and neck.",run:"Run your 2 km after lifting, or at another time today.",ex:[
-["Goblet_Squat","Goblet squat",["Quads"],"3 × 10","One dumbbell held at your chest. Sit down between your heels, chest up.","Use a dumbbell"],
-["Split_Squat_with_Dumbbells","Bulgarian split squat",["Quads","Glutes"],"3 × 10 per leg","Back foot on the bench. Drop the back knee straight down."],
-["Dumbbell_Rear_Lunge","Reverse lunge",["Glute max","Quads"],"2 × 10 per leg","Step backwards, lean slightly forward. Push up through the front heel."],
-["Plie_Dumbbell_Squat","Sumo goblet squat",["Inner thighs (adductors)"],"2 × 12","Wide stance, toes out, dumbbell hanging between your legs."],
-["Stiff-Legged_Dumbbell_Deadlift","Dumbbell Romanian deadlift",["Hamstrings (hip end)","Glutes","Lower back"],"3 × 10","Soft knees, push your hips back, dumbbells slide down your legs. Flat back."],
-["Lying_Leg_Curls","Lying dumbbell leg curl",["Hamstrings (knee end)"],"2 × 12","Face down on the bench, a dumbbell held between your feet. Curl your heels to your glutes slowly.","Machine shown, same movement"],
-["Barbell_Hip_Thrust","Dumbbell hip thrust",["Glute max"],"3 × 12","Upper back on the bench, dumbbell on your hips. Push up and squeeze 1 second at the top.","Use a dumbbell on your hips"],
-["Side_Leg_Raises","Side leg raise",["Glute medius and minimus"],"2 × 15 per side","Lift your leg out to the side with toes pointing forward. Slow and controlled."],
-["Standing_Dumbbell_Calf_Raise","Standing calf raise",["Calves, upper (gastrocnemius)"],"3 × 15","Balls of your feet on a step. All the way down, all the way up, pause."],
-["Dumbbell_Seated_One-Leg_Calf_Raise","Seated calf raise",["Calves, lower (soleus)"],"3 × 20","Sit on the bench, dumbbell on your knee, ball of the foot on a step."],
-["SVG_T","Tibialis raise",["Shins"],"2 × 20","Back against a wall, heels about a foot out. Lift your toes as high as you can.","Drawn illustration"],
-["Plank","Plank",["Deep core"],"2 × 45–60 s","Straight line from head to heels. Squeeze glutes and abs."],
-["Side_Bridge","Side plank",["Obliques","Deep core"],"2 × 45 s per side","Elbow under your shoulder, hips high in a straight line."],
-["Isometric_Neck_Exercise_-_Front_And_Back","Neck hold, front and back",["Neck front","Neck back"],"2 × 15 s each way","Hands on your forehead, push your head forward against them without moving. Then hands behind your head and push back. Build up slowly, never jerk."],
-["Isometric_Neck_Exercise_-_Sides","Neck hold, sides",["Neck sides"],"2 × 15 s per side","Hand on the side of your head, push into it without moving your head. Gentle pressure, about half your strength at first."]]}
-};
-const CARDIO={
-tue:{title:"Cross trainer",sub:"steady cardio",lead:"45 minutes at a pace where you can still talk in short sentences. Your legs-only style at level 32 counts, as long as you can keep it up.",run:"Your 2 km run fits any time today, easy pace.",box:[["Cross trainer, steady","45 min","Even pace, legs only is fine. Log the display calories in Kinetic Duel.",[1,1,1,1,1,1,1,1,1,1,1,1]]]},
-thu:{title:"Rowing intervals",sub:"high-intensity cardio",lead:"Intervals burn a lot in a short time and work legs, back and arms together.",run:"Your 2 km run fits any time today, easy pace.",box:[["Rowing intervals","~30 min","5 min easy, then 10 rounds of 1 min hard and 1 min easy, then 5 min easy. Push with the legs first, then lean back, then pull.",[0,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,0]]]},
-sat:{title:"Long cross trainer",sub:"easy cardio",lead:"45–60 minutes nice and easy. This is fat burning time, not a hard session.",run:"Your 2 km run fits any time today, easy pace.",box:[["Cross trainer, easy","45–60 min","Easy, steady pace. Put on music or a show.",[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]]]},
-sun:{title:"Rest",sub:"recover",lead:"Muscles grow while you rest. Go for a walk and eat well.",run:"Very slow jog or brisk walk for your 2 km.",box:[["Rest day","—","Sleep 7–9 hours. Light stretching if you feel stiff.",[]]]}
-};
-const WEEK=[["mon","Mon","Push"],["tue","Tue","Cross"],["wed","Wed","Pull"],["thu","Thu","Row"],["fri","Fri","Legs"],["sat","Sat","Cross"],["sun","Sun","Rest"]];
-const MAP={mon:"push",wed:"pull",fri:"legs"};
-const COV=[["Chest",[["Upper","Incline dumbbell press","push"],["Middle","Flat dumbbell press","push"],["Lower","Decline dumbbell press","push"],["Inner","Flat dumbbell fly","push"]]],
-["Shoulders",[["Front","Seated shoulder press","push"],["Side","Lateral raise","push"],["Rear","Rear delt fly","pull"],["Rotator cuff","Side-lying external rotation","pull"]]],
-["Serratus",[["Serratus anterior","Push-up plus","push"]]],
-["Back",[["Lats","One-arm dumbbell row","pull"],["Middle back","Chest-supported row, elbows wide","pull"],["Lower back","Back extension","pull"]]],
-["Traps",[["Upper","Dumbbell shrug","pull"],["Middle","Chest-supported row, elbows wide","pull"],["Lower","Incline Y-raise","pull"]]],
-["Biceps",[["Long head","Incline dumbbell curl","pull"],["Short head","Concentration curl","pull"],["Brachialis","Hammer curl","pull"]]],
-["Triceps",[["Long head","Overhead triceps extension","push"],["Outer and inner heads","Dumbbell kickback","push"]]],
-["Forearms",[["Underside","Wrist curl","pull"],["Top","Reverse wrist curl","pull"],["Grip","Farmer's hold","pull"]]],
-["Abs and core",[["Upper abs","Ab generator","push"],["Lower abs","Lying leg raise on the bench","push"],["Obliques","Russian twist with a dumbbell","pull"],["Deep core","Plank","legs"]]],
-["Glutes",[["Glute max","Dumbbell hip thrust","legs"],["Side of the hip","Side leg raise","legs"]]],
-["Quads",[["Front of the thigh","Goblet squat","legs"],["One leg at a time","Bulgarian split squat","legs"]]],
-["Hamstrings",[["Hip end","Dumbbell Romanian deadlift","legs"],["Knee end","Lying dumbbell leg curl","legs"]]],
-["Inner thighs",[["Adductors","Sumo goblet squat","legs"]]],
-["Calves",[["Upper","Standing calf raise","legs"],["Lower","Seated calf raise","legs"]]],
-["Shins",[["Tibialis","Tibialis raise","legs"]]],
-["Neck",[["Front and back","Neck hold, front and back","legs"],["Sides","Neck hold, sides","legs"]]]];
+const EX={
+inc:["Incline_Dumbbell_Press","Incline dumbbell press",["Upper chest","Front shoulders"],"Bench at about 30°. Lower to your upper chest, press up and slightly in."],
+flat:["Dumbbell_Bench_Press","Flat dumbbell press",["Middle chest","Triceps"],"Shoulder blades squeezed together, elbows about 45° from your body."],
+dec:["Decline_Dumbbell_Bench_Press","Decline dumbbell press",["Lower chest"],"Bench in sit-up position, feet hooked. Press towards your lower chest."],
+fly:["Dumbbell_Flyes","Flat dumbbell fly",["Inner chest","Stretch"],"Slight bend in the elbows, open wide to a stretch, hug back up."],
+pup:["Pushups","Push-up plus",["Serratus","Chest"],"Normal push-up, then at the top push the floor away even more.","Extra push at the top"],
+sp:["Seated_Dumbbell_Press","Seated shoulder press",["Front shoulders"],"Bench upright. Press overhead without arching your lower back."],
+lat:["Side_Lateral_Raise","Lateral raise",["Side shoulders"],"Lead with the elbows, stop at shoulder height, lower slowly."],
+ohe:["Seated_Triceps_Press","Overhead triceps extension",["Triceps long head"],"One dumbbell in both hands, lower behind your head, elbows up."],
+kb:["Tricep_Dumbbell_Kickback","Dumbbell kickback",["Triceps outer heads"],"Upper arm still and level. Straighten fully and squeeze."],
+abg:["Crunches","Ab generator",["Upper abs"],"Roll up by curling your spine, not by pulling with your arms.","Shown without the machine"],
+lr:["Flat_Bench_Lying_Leg_Raise","Lying leg raise",["Lower abs"],"Hold the bench behind your head. Lower slowly, don't touch the floor."],
+row:["One-Arm_Dumbbell_Row","One-arm dumbbell row",["Lats"],"Knee and hand on the bench. Pull to your hip, elbow tight."],
+csr:["Dumbbell_Incline_Row","Chest-supported row",["Middle back","Rhomboids"],"Face down on the incline bench, elbows wide, squeeze the shoulder blades."],
+po:["Bent-Arm_Dumbbell_Pullover","Dumbbell pullover",["Lats, stretched"],"Shoulders across the bench, hips low. Lower behind your head, pull back over."],
+sh:["Dumbbell_Shrug","Dumbbell shrug",["Upper traps"],"Straight up to your ears, hold 1 second, no rolling."],
+yr:["SVG_Y","Incline Y-raise",["Lower traps"],"Face down on the incline bench, light dumbbells, raise into a Y.","Drawn illustration"],
+rdf:["Lying_Rear_Delt_Raise","Rear delt fly",["Rear shoulders"],"Face down on the bench, raise out to the sides, pinkies slightly up."],
+er:["External_Rotation","Side-lying external rotation",["Rotator cuff"],"Elbow pinned to your ribs, rotate up, lower slowly. 1–4 kg only."],
+bx:["Lower_Back_Curl","Back extension",["Lower back"],"Face down, lift your chest with your lower back, hold 1 second."],
+ic:["Incline_Dumbbell_Curl","Incline dumbbell curl",["Biceps long head"],"Lean back, arms hanging behind you, curl without moving the elbows."],
+cc:["Concentration_Curls","Concentration curl",["Biceps short head"],"Elbow against your inner thigh, twist your pinky up at the top."],
+hc:["Hammer_Curls","Hammer curl",["Brachialis","Forearm top"],"Palms facing each other the whole time."],
+wc:["Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench","Wrist curl",["Forearm underside"],"Palms up, let the dumbbell roll to your fingertips, curl all the way up."],
+rwc:["Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench","Reverse wrist curl",["Forearm top"],"Palms down, lighter weight, slow."],
+fh:["Farmers_Walk","Farmer's hold",["Grip"],"Heaviest dumbbells you have, stand tall and hold. Log seconds as reps.","Use your dumbbells"],
+rt:["Russian_Twist","Russian twist",["Obliques"],"Lean back, hold a dumbbell, rotate side to side."],
+gs:["Goblet_Squat","Goblet squat",["Quads"],"Dumbbell at your chest, sit down between your heels, chest up.","Use a dumbbell"],
+bss:["Split_Squat_with_Dumbbells","Bulgarian split squat",["Quads","Glutes"],"Back foot on the bench, drop the back knee straight down."],
+rl:["Dumbbell_Rear_Lunge","Reverse lunge",["Glute max","Quads"],"Step back, lean slightly forward, push through the front heel."],
+sumo:["Plie_Dumbbell_Squat","Sumo goblet squat",["Inner thighs"],"Wide stance, toes out, dumbbell hanging between your legs."],
+rdl:["Stiff-Legged_Dumbbell_Deadlift","Romanian deadlift",["Hamstrings","Glutes"],"Slight knee bend that stays the same, hips back, flat back, feel the stretch."],
+lc:["Lying_Leg_Curls","Lying dumbbell leg curl",["Hamstrings (knee end)"],"Face down on the bench, dumbbell between your feet, curl slowly.","Machine shown, same movement"],
+ht:["Barbell_Hip_Thrust","Dumbbell hip thrust",["Glute max"],"Upper back on the bench, dumbbell on your hips, squeeze 1 s at the top.","Use a dumbbell"],
+slr:["Side_Leg_Raises","Side leg raise",["Glute medius"],"Leg out to the side, toes forward, slow."],
+scr:["Standing_Dumbbell_Calf_Raise","Standing calf raise",["Upper calves"],"Balls of the feet on a step, all the way down and up, pause."],
+sqr:["Dumbbell_Seated_One-Leg_Calf_Raise","Seated calf raise",["Lower calves"],"Sit on the bench, dumbbell on your knee, ball of the foot on a step."],
+tib:["SVG_T","Tibialis raise",["Shins"],"Back against a wall, heels a foot out, lift your toes high.","Drawn illustration"],
+pl:["Plank","Plank",["Deep core"],"Straight line head to heels. Log seconds as reps."],
+spl:["Side_Bridge","Side plank",["Obliques"],"Elbow under the shoulder, hips high. Log seconds as reps."],
+nfb:["Isometric_Neck_Exercise_-_Front_And_Back","Neck hold, front and back",["Neck"],"Push your head into your hands without moving. Log seconds as reps."],
+nsd:["Isometric_Neck_Exercise_-_Sides","Neck hold, sides",["Neck sides"],"Hand on the side of your head, push gently. Log seconds as reps."]};
+const S={
+pushA:{name:"Push A",t:"push",focus:"Heavy chest and shoulders, triceps, abs.",ex:[["flat",4,"6–10"],["inc",3,"8–12"],["sp",3,"8–10"],["lat",3,"12–15"],["ohe",3,"10–12"],["abg",3,"15"],["lr",3,"12"]]},
+pullA:{name:"Pull A",t:"pull",focus:"Heavy back, rear shoulders, traps, biceps, lower back.",ex:[["row",4,"8–10 per arm"],["csr",3,"10–12"],["rdf",3,"15"],["sh",3,"12–15"],["ic",3,"10"],["hc",3,"10–12"],["bx",2,"15"]]},
+legsA:{name:"Legs A",t:"legs",focus:"Quads first, inner thighs, hamstrings, calves, core.",ex:[["gs",4,"8–12"],["bss",3,"10 per leg"],["sumo",3,"12"],["rdl",3,"10"],["scr",4,"15"],["pl",3,"45–60 s"],["spl",2,"45 s per side"]]},
+pushB:{name:"Push B",t:"push",focus:"Upper and lower chest, serratus, side shoulders, triceps, abs.",ex:[["inc",4,"8–12"],["dec",3,"10–12"],["fly",3,"12–15"],["pup",2,"10–15"],["lat",4,"15"],["kb",3,"12–15 per arm"],["ohe",2,"12"],["abg",3,"15"]]},
+pullB:{name:"Pull B",t:"pull",focus:"Lats, lower traps, rotator cuff, biceps, forearms, grip, obliques.",ex:[["po",3,"12"],["row",3,"10–12 per arm"],["yr",2,"12"],["er",2,"15 per arm"],["cc",3,"12 per arm"],["wc",2,"20"],["rwc",2,"20"],["fh",2,"30–45 s"],["rt",3,"20"]]},
+legsB:{name:"Legs B",t:"legs",focus:"Hamstrings and glutes first, side of the hip, calves, shins, neck.",ex:[["rdl",4,"8–10"],["ht",4,"10–12"],["rl",3,"10 per leg"],["lc",3,"12"],["slr",2,"15 per side"],["sqr",3,"20"],["tib",2,"20"],["nfb",2,"15 s each way"],["nsd",2,"15 s per side"]]}};
+const ORDER=["pushA","pullA","legsA","pushB","pullB","legsB"];
+const COV=[["Chest","Upper","inc"],["Chest","Middle","flat"],["Chest","Lower","dec"],["Chest","Inner","fly"],["Serratus","","pup"],["Shoulders","Front","sp"],["Shoulders","Side","lat"],["Shoulders","Rear","rdf"],["Shoulders","Rotator cuff","er"],["Back","Lats","row"],["Back","Lats, stretched","po"],["Back","Middle","csr"],["Back","Lower","bx"],["Traps","Upper","sh"],["Traps","Lower","yr"],["Biceps","Long head","ic"],["Biceps","Short head","cc"],["Biceps","Brachialis","hc"],["Triceps","Long head","ohe"],["Triceps","Outer heads","kb"],["Forearms","Underside","wc"],["Forearms","Top","rwc"],["Forearms","Grip","fh"],["Abs","Upper","abg"],["Abs","Lower","lr"],["Abs","Obliques","rt"],["Core","Deep","pl"],["Quads","Front of the thigh","gs"],["Quads","One leg at a time","bss"],["Inner thighs","","sumo"],["Glutes","Max","ht"],["Glutes","Max, lunging","rl"],["Glutes","Side","slr"],["Hamstrings","Hip end","rdl"],["Hamstrings","Knee end","lc"],["Calves","Upper","scr"],["Calves","Lower","sqr"],["Shins","","tib"],["Neck","Front and back","nfb"],["Neck","Sides","nsd"]];
 
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const d=new Date(),dkey=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-const todayId=WEEK[(d.getDay()+6)%7][0];
-let store={};try{store=JSON.parse(localStorage.getItem("plan-done")||"{}")}catch(e){}
-if(store.day!==dkey)store={day:dkey,done:{}};
-const save=()=>{try{localStorage.setItem("plan-done",JSON.stringify(store))}catch(e){}};
+const SVGY=`<svg viewBox="0 0 300 200" role="img" aria-label="Incline Y-raise illustration"><rect width="300" height="200" fill="#10141c"/><line x1="0" y1="186" x2="300" y2="186" stroke="#2b3346" stroke-width="3"/><line x1="70" y1="150" x2="190" y2="86" stroke="#4a5468" stroke-width="10" stroke-linecap="round"/><g stroke="#4a5468" stroke-width="5"><line x1="80" y1="150" x2="80" y2="186"/><line x1="170" y1="100" x2="160" y2="186"/></g><g stroke="#eef1f6" stroke-width="9" stroke-linecap="round" fill="none"><line x1="100" y1="128" x2="186" y2="80"/><polyline points="100,128 78,160 60,186"/></g><circle cx="204" cy="68" r="13" fill="#eef1f6"/><g class="start" stroke="#ff7a1a" stroke-width="7" stroke-linecap="round"><line x1="178" y1="84" x2="182" y2="150"/><rect x="172" y="148" width="20" height="10" rx="3" fill="#ff7a1a"/></g><g class="end" stroke="#ff7a1a" stroke-width="7" stroke-linecap="round"><line x1="178" y1="84" x2="244" y2="44"/><rect x="238" y="32" width="20" height="10" rx="3" fill="#ff7a1a" transform="rotate(-30 248 37)"/></g><text x="16" y="26" fill="#9aa3b5" font-size="13" font-family="Barlow">Arms hang, then rise into a Y</text></svg>`;
+const SVGT=`<svg viewBox="0 0 300 200" role="img" aria-label="Tibialis raise illustration"><rect width="300" height="200" fill="#10141c"/><rect x="40" y="10" width="14" height="178" fill="#2b3346"/><line x1="0" y1="188" x2="300" y2="188" stroke="#2b3346" stroke-width="3"/><circle cx="70" cy="34" r="13" fill="#eef1f6"/><g stroke="#eef1f6" stroke-width="9" stroke-linecap="round" fill="none"><line x1="64" y1="48" x2="64" y2="112"/><polyline points="64,112 86,150 100,184"/><line x1="66" y1="60" x2="80" y2="104"/></g><g class="start" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round"><line x1="100" y1="184" x2="134" y2="184"/></g><g class="end" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round"><line x1="100" y1="184" x2="128" y2="160"/></g><text x="150" y="70" fill="#9aa3b5" font-size="13" font-family="Barlow">Heels down,</text><text x="150" y="88" fill="#9aa3b5" font-size="13" font-family="Barlow">toes lift up</text></svg>`;
 
-const SVGY=`<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Incline Y-raise illustration"><rect width="300" height="200" fill="#10141c"/><line x1="0" y1="186" x2="300" y2="186" stroke="#2b3346" stroke-width="3"/><g stroke="#4a5468" stroke-width="10" stroke-linecap="round"><line x1="70" y1="150" x2="190" y2="86"/></g><g stroke="#4a5468" stroke-width="5"><line x1="80" y1="150" x2="80" y2="186"/><line x1="170" y1="100" x2="160" y2="186"/></g><g stroke="#eef1f6" stroke-width="9" stroke-linecap="round" fill="none"><line x1="100" y1="128" x2="186" y2="80"/><polyline points="100,128 78,160 60,186"/></g><circle cx="204" cy="68" r="13" fill="#eef1f6"/><g class="start" stroke="#ff7a1a" stroke-width="7" stroke-linecap="round"><line x1="178" y1="84" x2="182" y2="150"/><rect x="172" y="148" width="20" height="10" rx="3" fill="#ff7a1a"/></g><g class="end" stroke="#ff7a1a" stroke-width="7" stroke-linecap="round"><line x1="178" y1="84" x2="244" y2="44"/><rect x="238" y="32" width="20" height="10" rx="3" fill="#ff7a1a" transform="rotate(-30 248 37)"/></g><text x="16" y="26" fill="#9aa3b5" font-size="13" font-family="Barlow">Arms hang, then rise into a Y</text></svg>`;
-const SVGT=`<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tibialis raise illustration"><rect width="300" height="200" fill="#10141c"/><rect x="40" y="10" width="14" height="178" fill="#2b3346"/><line x1="0" y1="188" x2="300" y2="188" stroke="#2b3346" stroke-width="3"/><circle cx="70" cy="34" r="13" fill="#eef1f6"/><g stroke="#eef1f6" stroke-width="9" stroke-linecap="round" fill="none"><line x1="64" y1="48" x2="64" y2="112"/><polyline points="64,112 86,150 100,184"/><line x1="66" y1="60" x2="80" y2="104"/></g><g class="start" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round"><line x1="100" y1="184" x2="134" y2="184"/></g><g class="end" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round"><line x1="100" y1="184" x2="128" y2="160"/></g><text x="150" y="60" fill="#9aa3b5" font-size="13" font-family="Barlow">Heels down,</text><text x="150" y="78" fill="#9aa3b5" font-size="13" font-family="Barlow">toes lift up</text><text x="150" y="96" fill="#9aa3b5" font-size="13" font-family="Barlow">to your shins</text></svg>`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const add=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return ymd(d)};
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const TODAY=ymd(new Date());
+const tOf=s=>s==="rest"?"rest":(S[s]?S[s].t:"");
+const nameOf=s=>s==="rest"?"Rest":(S[s]?S[s].name:"");
+const label=k=>{const d=parse(k);return `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`};
+const blank=()=>({s:"",run:false,rt:"",sets:{},note:""});
 
-const card=(e,i,day)=>{const[id,name,parts,sets,cue,tag]=e;const k=day+"-"+i;const on=!!store.done[k];
- const pic=id==="SVG_Y"?SVGY:id==="SVG_T"?SVGT:`<img src="img/${id}_0.jpg" alt="${esc(name)}, start" loading="lazy"><img src="img/${id}_1.jpg" alt="${esc(name)}, end" loading="lazy">`;
- return `<article class="card${on?" done":""}" id="${slug(name)}"><button class="ph" aria-label="Pause or play ${esc(name)}">${pic}<span class="n">${i+1}</span>${tag?`<span class="tag">${esc(tag)}</span>`:""}</button><div class="body"><h3>${esc(name)}</h3><div class="part">${parts.map(p=>`<span>${esc(p)}</span>`).join("")}</div><p class="cue">${esc(cue)}</p><div class="foot"><span class="sets">${esc(sets)}</span><label class="chk"><input type="checkbox" data-k="${k}"${on?" checked":""}> Done</label></div></div></article>`};
+let LOG={};try{LOG=JSON.parse(localStorage.getItem("tlog-v1")||"{}")||{}}catch(e){LOG={}}
+let sel=TODAY,col=null;
+const pending={},busy={},again={},timers={};
+const saveLocal=()=>{try{localStorage.setItem("tlog-v1",JSON.stringify(LOG))}catch(e){}};
+const setSync=t=>{document.getElementById("sync").textContent=t};
+const day=k=>LOG[k]||(LOG[k]=blank());
+function persist(k){saveLocal();if(!col)return;pending[k]=1;clearTimeout(timers[k]);timers[k]=setTimeout(()=>push(k),700)}
+async function push(k){if(busy[k]){again[k]=1;return}busy[k]=1;
+ try{await col.doc(k).set(JSON.parse(JSON.stringify(LOG[k]||blank())));if(!again[k])delete pending[k];setSync("Saved to your Claude account")}catch(e){setSync("Couldn't save online right now, kept on this device")}
+ busy[k]=0;if(again[k]){again[k]=0;push(k)}}
 
-const main=document.getElementById("main");
-function render(id){
- document.querySelectorAll("#days button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
- const lift=MAP[id];
- if(lift){const p=P[lift];
-  main.innerHTML=`<section class="day"><div class="dhead"><div><h2>${p.title} <em>day</em></h2><p>${esc(p.lead)}</p></div><div class="prog"><small id="pt"></small><div><i id="pb"></i></div></div></div><div class="run"><span><b>2 km run.</b> ${esc(p.run)}</span></div><div class="grid">${p.ex.map((e,i)=>card(e,i,lift)).join("")}</div></section>`;
-  prog(lift);
- } else {const c=CARDIO[id];
-  main.innerHTML=`<section class="day"><div class="dhead"><div><h2>${c.title}</h2><p>${esc(c.lead)}</p></div></div><div class="run"><span><b>2 km run.</b> ${esc(c.run)}</span></div><div class="cardio">${c.box.map(b=>`<div class="cbox"><h3>${esc(b[0])}</h3><div class="sets">${esc(b[1])}</div>${b[3].length?`<div class="steps">${b[3].map(h=>`<i class="${h?"h":""}" style="height:${h?100:45}%"></i>`).join("")}</div>`:""}<p class="cue">${esc(b[2])}</p></div>`).join("")}</div></section>`;
- }
+function suggest(k){
+ let streak=0;for(let i=1;i<=7;i++){const s=LOG[add(k,-i)]?.s;if(S[s])streak++;else break}
+ if(streak>=6)return"rest";
+ for(let i=1;i<=60;i++){const s=LOG[add(k,-i)]?.s;if(S[s])return ORDER[(ORDER.indexOf(s)+1)%6]}
+ return"pushA";
 }
-function prog(lift){const n=P[lift].ex.length,dn=P[lift].ex.filter((e,i)=>store.done[lift+"-"+i]).length;const t=document.getElementById("pt"),b=document.getElementById("pb");if(t){t.textContent=`${dn} of ${n} done today`;b.style.width=(dn/n*100)+"%"}}
+function lastTime(k,ex){for(let i=1;i<=120;i++){const kk=add(k,-i),r=LOG[kk]?.sets?.[ex];if(r&&r.some(x=>x&&(x[0]||x[1])))return{k:kk,r}}return null}
+const fmtSet=x=>(x[0]?x[0]+" kg × ":"")+(x[1]||"?");
+const doneOf=(L,k)=>(L.sets[k]||[]).filter(x=>x&&x[2]).length;
 
-document.getElementById("days").innerHTML=WEEK.map(([id,dn,lab])=>`<button data-id="${id}" class="${id===todayId?"today":""}"><b>${dn}</b><small>${lab}</small></button>`).join("");
-document.getElementById("days").addEventListener("click",e=>{const b=e.target.closest("button");if(b){location.hash=b.dataset.id}});
-main.addEventListener("click",e=>{const ph=e.target.closest(".ph");if(ph)ph.classList.toggle("paused")});
-main.addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)store.done[k]=1;else delete store.done[k];save();e.target.closest(".card").classList.toggle("done",e.target.checked);prog(k.split("-")[0])});
+function strip(){
+ const el=document.getElementById("strip");let h="";
+ for(let i=-27;i<=7;i++){const k=add(TODAY,i),d=parse(k),L=LOG[k]||{};
+  h+=`<button data-k="${k}" class="${k===sel?"on":""} ${k===TODAY?"today":""} ${k>TODAY?"future":""}" aria-label="${label(k)}">${L.run?"<i></i>":""}<small>${k===TODAY?"Today":DN[d.getDay()]}</small><b>${d.getDate()}</b><em class="t-${tOf(L.s)}">${esc(nameOf(L.s))}</em></button>`}
+ el.innerHTML=h;
+ const on=el.querySelector(".on");if(on)el.scrollLeft=on.offsetLeft-el.clientWidth/2+on.offsetWidth/2;
+}
+function week(){
+ const mon=add(TODAY,-((parse(TODAY).getDay()+6)%7));let l=0,r=0,s=0;
+ for(let i=0;i<7;i++){const L=LOG[add(mon,i)];if(!L)continue;if(S[L.s])l++;if(L.run)r++;for(const a of Object.values(L.sets||{}))for(const x of a)if(x&&x[2])s++}
+ document.getElementById("w-lift").firstChild.textContent=l;document.getElementById("w-run").firstChild.textContent=r;document.getElementById("w-sets").firstChild.textContent=s;
+}
+const photo=(id,name)=>id==="SVG_Y"?SVGY:id==="SVG_T"?SVGT:`<img src="img/${id}_0.jpg" alt="${esc(name)}, start" loading="lazy"><img src="img/${id}_1.jpg" alt="${esc(name)}, end" loading="lazy">`;
+function card(e,i,L){
+ const[key,n,reps]=e,[img,name,parts,cue,tag]=EX[key];const rows=L.sets[key]||[];const cnt=Math.max(n,rows.length);
+ const lt=lastTime(sel,key),ph=lt?lt.r.filter(x=>x&&(x[0]||x[1])):[];
+ let sets="";for(let j=0;j<cnt;j++){const x=rows[j]||[],p=ph[j]||ph[ph.length-1]||[];
+  sets+=`<div class="set"><span>${j+1}</span><label><input inputmode="decimal" data-x="${key}" data-j="${j}" data-f="0" value="${esc(x[0]||"")}" placeholder="${esc(p[0]||"")}" aria-label="${esc(name)} set ${j+1} weight in kg"><small>kg</small></label><i>×</i><label><input inputmode="numeric" data-x="${key}" data-j="${j}" data-f="1" value="${esc(x[1]||"")}" placeholder="${esc(p[1]||"")}" aria-label="${esc(name)} set ${j+1} reps"><small>reps</small></label><button class="${x[2]?"on":""}" data-x="${key}" data-j="${j}" data-f="2" aria-label="Mark set ${j+1} done">✓</button></div>`}
+ return `<article class="card${doneOf(L,key)>=n?" done":""}" data-card="${key}"><button class="ph" aria-label="Pause or play ${esc(name)}">${photo(img,name)}<span class="n">${i+1}</span>${tag?`<span class="tag">${esc(tag)}</span>`:""}</button><div class="cb"><h3>${esc(name)}</h3><div class="ln">${parts.map(p=>`<span>${esc(p)}</span>`).join("")}<b>${n} × ${esc(reps)}</b></div><p class="cue">${esc(cue)}</p>${lt?`<div class="last">Last time (${esc(label(lt.k))}): ${ph.map(fmtSet).map(esc).join(", ")}</div>`:""}<div class="sets">${sets}</div><button class="more" data-add="${key}">+ Add set</button></div></article>`;
+}
+function counts(L){const se=S[L.s];const total=se.ex.reduce((a,e)=>a+e[1],0),dn=se.ex.reduce((a,e)=>a+Math.min(e[1],doneOf(L,e[0])),0);return[dn,total]}
+function render(){
+ const L=LOG[sel]||blank(),sug=suggest(sel);
+ const opts=`<option value="">Choose a session…</option>${ORDER.map(s=>`<option value="${s}"${L.s===s?" selected":""}>${S[s].name}: ${esc(S[s].focus.split(",")[0].toLowerCase())}</option>`).join("")}<option value="rest"${L.s==="rest"?" selected":""}>Rest day: run only, no weights</option>`;
+ let body="";
+ if(S[L.s]){const[dn,total]=counts(L);
+  body=`<p class="focus">${esc(S[L.s].focus)}</p><div class="bar"><div><i id="pb" style="width:${dn/total*100}%"></i></div><small id="pt">${dn} of ${total} sets</small></div><div class="grid">${S[L.s].ex.map((e,i)=>card(e,i,L)).join("")}</div>`}
+ else if(L.s==="rest")body=`<div class="rest"><h3>Rest day</h3><p class="cue">No weights today. Your muscles grow while they rest.</p><ul><li>Do your 2 km run, easy pace.</li><li>Walk to reach 8,000–10,000 steps.</li><li>Eat your protein and sleep 7–9 hours.</li></ul></div>`;
+ else body=`<div class="empty">Pick a session from the dropdown. Suggested for this day: <b>${esc(nameOf(sug))}</b>.</div>`;
+ document.getElementById("main").innerHTML=`<section class="day"><div class="dh"><h2>${sel===TODAY?`Today <small>${esc(label(sel))}</small>`:esc(label(sel))}</h2><div class="pick"><select id="ses" aria-label="Session">${opts}</select>${L.s!==sug?`<button class="sug" id="sug">Suggested: <b>${esc(nameOf(sug))}</b></button>`:""}</div></div><div class="run"><button id="run" class="${L.run?"on":""}">${L.run?"✓ 2 km run done":"2 km run"}</button><label>Time <input id="rt" placeholder="12:30" value="${esc(L.rt||"")}" aria-label="Run time"></label></div>${body}<textarea id="note" placeholder="Notes: how it felt, what to change next time…" aria-label="Notes">${esc(L.note||"")}</textarea></section>`;
+}
+function progress(){const L=LOG[sel];if(!L||!S[L.s])return;const[dn,total]=counts(L);const b=document.getElementById("pb");if(b){b.style.width=dn/total*100+"%";document.getElementById("pt").textContent=`${dn} of ${total} sets`}
+ for(const e of S[L.s].ex){const c=document.querySelector(`[data-card="${e[0]}"]`);if(c)c.classList.toggle("done",doneOf(L,e[0])>=e[1])}}
+const all=()=>{strip();week();render()};
 
-const where=n=>({push:"mon",pull:"wed",legs:"fri"})[n];
-document.getElementById("cov").innerHTML=COV.map(([m,rows])=>rows.map((r,j)=>`<tr><td>${j?"":esc(m)}</td><td>${esc(r[0])}</td><td><a href="#${where(r[2])}" data-go="${slug(r[1])}">${esc(r[1])}</a> <small style="color:var(--mute)">(${P[r[2]].title})</small></td></tr>`).join("")).join("");
-document.getElementById("cov").addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a)return;e.preventDefault();const day=a.getAttribute("href").slice(1);if(location.hash!=="#"+day)location.hash=day;else render(day);setTimeout(()=>{const el=document.getElementById(a.dataset.go);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.style.borderColor="var(--hot)";setTimeout(()=>el.style.borderColor="",1600)}},60)});
+document.getElementById("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel=b.dataset.k;all()});
+const main=document.getElementById("main");
+main.addEventListener("change",e=>{if(e.target.id==="ses"){day(sel).s=e.target.value;persist(sel);all()}});
+main.addEventListener("click",e=>{
+ const t=e.target;
+ const ph=t.closest(".ph");if(ph){ph.classList.toggle("paused");return}
+ const sg=t.closest("#sug");if(sg){day(sel).s=suggest(sel);persist(sel);all();return}
+ if(t.id==="run"){const L=day(sel);L.run=!L.run;persist(sel);t.classList.toggle("on",L.run);t.textContent=L.run?"✓ 2 km run done":"2 km run";strip();week();return}
+ if(t.dataset.add){const L=day(sel),k=t.dataset.add,n=S[L.s].ex.find(x=>x[0]===k)[1];const a=L.sets[k]||(L.sets[k]=[]);while(a.length<n)a.push(["","",0]);a.push(["","",0]);persist(sel);render();return}
+ if(t.dataset.f==="2"){const L=day(sel),k=t.dataset.x,j=+t.dataset.j;const a=L.sets[k]||(L.sets[k]=[]);while(a.length<=j)a.push(["","",0]);const x=a[j];
+  if(!x[2]){const r=t.parentElement.querySelectorAll("input");if(!x[0]&&r[0].placeholder){x[0]=r[0].placeholder;r[0].value=x[0]}if(!x[1]&&r[1].placeholder){x[1]=r[1].placeholder;r[1].value=x[1]}}
+  x[2]=x[2]?0:1;t.classList.toggle("on",!!x[2]);persist(sel);progress();week()}
+});
+main.addEventListener("input",e=>{const t=e.target,L=day(sel);
+ if(t.id==="rt"){L.rt=t.value;persist(sel);return}
+ if(t.id==="note"){L.note=t.value;persist(sel);return}
+ if(t.dataset.x){const a=L.sets[t.dataset.x]||(L.sets[t.dataset.x]=[]),j=+t.dataset.j;while(a.length<=j)a.push(["","",0]);a[j][+t.dataset.f]=t.value.replace(",",".");persist(sel)}
+});
 
-const go=()=>{const h=location.hash.slice(1);render(WEEK.some(w=>w[0]===h)?h:todayId)};
-addEventListener("hashchange",go);go();
+document.getElementById("six").innerHTML=ORDER.map((s,i)=>`<div><b class="t-${S[s].t}">${i+1}. ${S[s].name}</b><small>${esc(S[s].focus)}</small></div>`).join("")+`<div><b class="t-rest">Rest day</b><small>After six weights days, or when you need it. Still run your 2 km.</small></div>`;
+document.getElementById("cov").innerHTML=COV.map(([m,p,k],i)=>`<tr><td>${i&&COV[i-1][0]===m?"":esc(m)}</td><td>${p?esc(p)+" · ":""}<small>${esc(EX[k][1])}</small></td><td>${ORDER.filter(s=>S[s].ex.some(e=>e[0]===k)).map(s=>`<span class="t-${S[s].t}">${S[s].name}</span>`).join(" ")}</td></tr>`).join("");
+
+all();
+
+(async()=>{try{
+ if(!window.claude||typeof claude.use!=="function")return;
+ const[d,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!d||!u)return;
+ const id=await u.id();if(!id)return;col=d.collection("data/users/"+id);
+ setSync("Connecting to your Claude account…");
+ const to=setTimeout(()=>setSync("Saved on this device (account not reachable right now)"),10000);
+ col.onSnapshot(snap=>{clearTimeout(to);let ch=false;const remote=new Set();
+  for(const doc of snap.docs){remote.add(doc.id);if(pending[doc.id]||busy[doc.id])continue;const v=JSON.parse(JSON.stringify(doc.data()));
+   if(JSON.stringify(LOG[doc.id])!==JSON.stringify(v)){LOG[doc.id]=v;ch=true}}
+  if(!(snap.metadata&&snap.metadata.fromCache)){for(const k of Object.keys(LOG)){const L=LOG[k];if(!remote.has(k)&&(L.s||L.run||L.note||Object.keys(L.sets||{}).length))push(k)}setSync("Saved to your Claude account")}
+  if(ch){saveLocal();const f=document.activeElement;if(f&&main.contains(f)&&f.matches("input,textarea,select")){strip();week()}else all()}
+ },()=>{clearTimeout(to);setSync("Saved on this device")});
+}catch(e){setSync("Saved on this device")}})();
 }
 </script>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </body>
 </html>
