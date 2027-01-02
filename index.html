@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alburt's training log</title>
-<meta name="claude:search" content="A daily gym log for a six-day push, pull and legs weights plan with a rest day. Tap a day, pick the session from a dropdown, and log weight and reps for every set, with exercise photos that switch between start and end position and last time's numbers shown. Dark, futuristic workout-app look in orange and cyan, like a training diary or lifting tracker.">
+<meta name="claude:search" content="A daily gym log for a six-day push, pull and legs weights plan with a rest day. Tap a day, pick the session from a dropdown, and tick off each exercise, with photos that switch between the start and end position. Dark, futuristic workout-app look in orange and cyan, like a training diary or lifting tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -36,8 +36,8 @@ button{cursor:pointer}
 #sync{font-size:13px;color:var(--mute);margin-top:6px}
 </style>
 <header class="top"><div class="wrap">
- <div><h1>Alburt's <b>training log</b></h1><p>Six weights days and one rest day, a 2 km run every day. Tap a day, pick what you did, log every set.</p><div id="sync">Saved on this device</div></div>
- <div class="wk"><div id="w-lift">0<small>lifting days this week</small></div><div id="w-run">0<small>runs this week</small></div><div id="w-sets">0<small>sets this week</small></div></div>
+ <div><h1>Alburt's <b>training log</b></h1><p>Six weights days and one rest day, a 2 km run every day. Tap a day, pick what you did, tick off each exercise.</p><div id="sync">Saved on this device</div></div>
+ <div class="wk"><div id="w-lift">0<small>lifting days this week</small></div><div id="w-run">0<small>runs this week</small></div><div id="w-sets">0<small>exercises done this week</small></div></div>
 </div></header>
 
 <style>
@@ -106,6 +106,7 @@ button{cursor:pointer}
 .set button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font-size:18px}
 .set button.on{background:#174a33;border-color:#2f7a52;color:var(--ok)}
 .coreh{font-size:24px;margin:26px 0 0;color:var(--ok)}.coreh small{font:500 14px Barlow;color:var(--mute);margin-left:6px}
+.tick{margin-top:auto;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:600}.tick.on{background:#174a33;border-color:#2f7a52;color:var(--ok)}
 .more{align-self:start;min-height:40px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--mute);padding:0 12px}
 textarea{width:100%;min-height:88px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:10px 12px;font-size:16px;margin-top:16px;resize:vertical}
 </style>
@@ -146,13 +147,13 @@ footer{color:var(--mute);font-size:13px;padding:26px 0 40px;border-top:1px solid
 <section class="sec wrap">
  <h2>Rules that make it work</h2>
  <div class="rules">
-  <div><h3>Weight and progress</h3><ul><li>The last 1–2 reps of each set should be hard.</li><li>Hit the top of the rep range in every set? Go a little heavier next time. The orange "Last time" line shows what you did.</li><li>Lower every rep in 2–3 seconds, full range of motion.</li><li>Rest 60–90 s between sets, up to 2 min on the first exercise.</li></ul></div>
+  <div><h3>Weight and progress</h3><ul><li>The last 1–2 reps of each set should be hard.</li><li>Hit the top of the rep range in every set? Go a little heavier next time.</li><li>Lower every rep in 2–3 seconds, full range of motion.</li><li>Rest 60–90 s between sets, up to 2 min on the first exercise.</li></ul></div>
   <div><h3>Daily 2 km run</h3><ul><li>Easy pace, you can still talk.</li><li>Weights days: run first as your warm-up.</li><li>Rest days: walk 2 km, plus the daily core.</li><li>Shins or knees hurt? Run every other day for a week.</li></ul></div>
   <div><h3>Fat loss, no loose skin</h3><ul><li>Eat about 2,300–2,500 kcal a day with about 150 g protein.</li><li>Aim for 0.5–0.75 kg a week, never more than 1 kg.</li><li>Water only is perfect. Add breakfast and a protein snack.</li><li>8,000–10,000 steps a day, 7–9 hours of sleep.</li></ul></div>
   <div><h3>Listen to your body</h3><ul><li>Very sore or weak? Take the rest day early.</li><li>Sharp pain (not muscle burn): stop and swap the exercise.</li><li>Neck holds: start at half your strength.</li><li>Post your sets in Kinetic Duel too.</li></ul></div>
  </div>
 </section>
-<footer class="wrap">Exercise photos: <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (public domain). Some photos show a barbell, kettlebell or machine; the card says how to do it with your own equipment. Y-raise, tibialis raise, hamstring bridge and door frame row are drawn illustrations. For planks, holds and the farmer's hold, log seconds in the reps box.</footer>
+<footer class="wrap">Exercise photos: <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (public domain). Some photos show a barbell, kettlebell or machine; the card says how to do it with your own equipment. Y-raise, tibialis raise, hamstring bridge and door frame row are drawn illustrations. </footer>
 
 <script>
 {
@@ -184,7 +185,7 @@ cc:["Concentration_Curls","Concentration curl",["Biceps short head"],"Elbow agai
 hc:["Hammer_Curls","Hammer curl",["Brachialis","Forearm top"],"Palms facing each other the whole time."],
 wc:["Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench","Wrist curl",["Forearm underside"],"Palms up, let the dumbbell roll to your fingertips, curl all the way up."],
 rwc:["Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench","Reverse wrist curl",["Forearm top"],"Palms down, lighter weight, slow."],
-fh:["Farmers_Walk","Farmer's hold",["Grip"],"Heaviest dumbbells you have, stand tall and hold. Log seconds as reps.","Use your dumbbells"],
+fh:["Farmers_Walk","Farmer's hold",["Grip"],"Heaviest dumbbells you have, stand tall and hold.","Use your dumbbells"],
 rt:["Russian_Twist","Russian twist",["Obliques"],"Lean back, hold a dumbbell, rotate side to side."],
 gs:["Goblet_Squat","Goblet squat",["Quads"],"Dumbbell at your chest, sit down between your heels, chest up.","Use a dumbbell"],
 bss:["Split_Squat_with_Dumbbells","Bulgarian split squat",["Quads","Glutes"],"Back foot on the bench, drop the back knee straight down."],
@@ -199,11 +200,11 @@ scr:["Standing_Dumbbell_Calf_Raise","Standing calf raise",["Upper calves"],"Ball
 sqr:["Dumbbell_Seated_One-Leg_Calf_Raise","Seated calf raise",["Lower calves"],"Sit on the bench, dumbbell on your knee, ball of the foot on a step."],
 tib:["SVG_T","Tibialis raise",["Shins"],"Back against a wall, heels a foot out, lift your toes high.","Drawn illustration"],
 db:["Dead_Bug","Dead bug",["Deep core","Control"],"Lower back pressed into the floor. Slowly stretch out the opposite arm and leg, then switch. Reps per side."],
-sk:["Scissor_Kick","Scissor kicks",["Deep core","Lower abs"],"Lower back pressed into the floor the whole time, legs straight and a little off the floor. Cross them up and down in small, controlled moves. Log seconds as reps."],
-pl:["Plank","Plank",["Deep core"],"Straight line head to heels. Log seconds as reps."],
-spl:["Side_Bridge","Side plank",["Obliques"],"Elbow under the shoulder, hips high. Log seconds as reps."],
-nfb:["Isometric_Neck_Exercise_-_Front_And_Back","Neck hold, front and back",["Neck"],"Push your head into your hands without moving. Log seconds as reps."],
-nsd:["Isometric_Neck_Exercise_-_Sides","Neck hold, sides",["Neck sides"],"Hand on the side of your head, push gently. Log seconds as reps."]};
+sk:["Scissor_Kick","Scissor kicks",["Deep core","Lower abs"],"Lower back pressed into the floor the whole time, legs straight and a little off the floor. Cross them up and down in small, controlled moves."],
+pl:["Plank","Plank",["Deep core"],"Straight line head to heels."],
+spl:["Side_Bridge","Side plank",["Obliques"],"Elbow under the shoulder, hips high."],
+nfb:["Isometric_Neck_Exercise_-_Front_And_Back","Neck hold, front and back",["Neck"],"Push your head into your hands without moving."],
+nsd:["Isometric_Neck_Exercise_-_Sides","Neck hold, sides",["Neck sides"],"Hand on the side of your head, push gently."]};
 const S={
 pushA:{name:"Push A",t:"push",focus:"Heavy chest and shoulders, triceps.",ex:[["flat",4,"6–10"],["inc",3,"8–12"],["pu",3,"to near failure"],["sp",3,"8–10"],["lat",3,"12–15"],["ohe",3,"10–12"]]},
 pullA:{name:"Pull A",t:"pull",focus:"Heavy back, rear shoulders, traps, biceps, lower back.",ex:[["inv",3,"to near failure"],["row",3,"15–20 per arm, pause at top"],["csr",3,"10–12"],["rdf",3,"15"],["sh",3,"12–15"],["ic",3,"10"],["hc",3,"10–12"],["bx",2,"15"]]},
@@ -233,7 +234,7 @@ const TODAY=ymd(new Date());
 const tOf=s=>s==="rest"?"rest":(S[s]?S[s].t:"");
 const nameOf=s=>s==="rest"?"Rest":(S[s]?S[s].name:"");
 const label=k=>{const d=parse(k);return `${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`};
-const blank=()=>({s:"",run:false,rt:"",sets:{},note:""});
+const blank=()=>({s:"",run:false,rt:"",sets:{},done:{},note:""});
 
 let LOG={};try{LOG=JSON.parse(localStorage.getItem("tlog-v1")||"{}")||{}}catch(e){LOG={}}
 let sel=TODAY,col=null;
@@ -254,7 +255,7 @@ function suggest(k){
 }
 function lastTime(k,ex){for(let i=1;i<=120;i++){const kk=add(k,-i),r=LOG[kk]?.sets?.[ex];if(r&&r.some(x=>x&&(x[0]||x[1])))return{k:kk,r}}return null}
 const fmtSet=x=>(x[0]?x[0]+" kg × ":"")+(x[1]||"?");
-const doneOf=(L,k)=>(L.sets[k]||[]).filter(x=>x&&x[2]).length;
+const isDone=(L,k)=>!!(L.done&&L.done[k]);
 
 function strip(){
  const el=document.getElementById("strip");let h="";
@@ -265,31 +266,28 @@ function strip(){
 }
 function week(){
  const mon=add(TODAY,-((parse(TODAY).getDay()+6)%7));let l=0,r=0,s=0;
- for(let i=0;i<7;i++){const L=LOG[add(mon,i)];if(!L)continue;if(S[L.s])l++;if(L.run)r++;for(const a of Object.values(L.sets||{}))for(const x of a)if(x&&x[2])s++}
+ for(let i=0;i<7;i++){const L=LOG[add(mon,i)];if(!L)continue;if(S[L.s])l++;if(L.run)r++;s+=Object.keys(L.done||{}).length}
  document.getElementById("w-lift").firstChild.textContent=l;document.getElementById("w-run").firstChild.textContent=r;document.getElementById("w-sets").firstChild.textContent=s;
 }
 const photo=(id,name)=>id==="SVG_Y"?SVGY:id==="SVG_T"?SVGT:id==="SVG_H"?SVGH:id==="SVG_HB"?SVGHB:id==="SVG_DF"?SVGDF:`<img src="img/${id}_0.jpg" alt="${esc(name)}, start" loading="lazy"><img src="img/${id}_1.jpg" alt="${esc(name)}, end" loading="lazy">`;
 function card(e,i,L){
- const[key,n,reps]=e,[img,name,parts,cue,tag]=EX[key];const rows=L.sets[key]||[];const cnt=Math.max(n,rows.length);
- const lt=lastTime(sel,key),ph=lt?lt.r.filter(x=>x&&(x[0]||x[1])):[];
- let sets="";for(let j=0;j<cnt;j++){const x=rows[j]||[],p=ph[j]||ph[ph.length-1]||[];
-  sets+=`<div class="set"><span>${j+1}</span><label><input inputmode="decimal" data-x="${key}" data-j="${j}" data-f="0" value="${esc(x[0]||"")}" placeholder="${esc(p[0]||"")}" aria-label="${esc(name)} set ${j+1} weight in kg"><small>kg</small></label><i>×</i><label><input inputmode="numeric" data-x="${key}" data-j="${j}" data-f="1" value="${esc(x[1]||"")}" placeholder="${esc(p[1]||"")}" aria-label="${esc(name)} set ${j+1} reps"><small>reps</small></label><button class="${x[2]?"on":""}" data-x="${key}" data-j="${j}" data-f="2" aria-label="Mark set ${j+1} done">✓</button></div>`}
- return `<article class="card${doneOf(L,key)>=n?" done":""}" data-card="${key}"><button class="ph" aria-label="Pause or play ${esc(name)}">${photo(img,name)}<span class="n">${i+1}</span>${tag?`<span class="tag">${esc(tag)}</span>`:""}</button><div class="cb"><h3>${esc(name)}</h3><div class="ln">${parts.map(p=>`<span>${esc(p)}</span>`).join("")}<b>${n} × ${esc(reps)}</b></div><p class="cue">${esc(cue)}</p>${lt?`<div class="last">Last time (${esc(label(lt.k))}): ${ph.map(fmtSet).map(esc).join(", ")}</div>`:""}<div class="sets">${sets}</div><button class="more" data-add="${key}">+ Add set</button></div></article>`;
+ const[key,n,reps]=e,[img,name,parts,cue,tag]=EX[key];const on=isDone(L,key);
+ return `<article class="card${on?" done":""}" data-card="${key}"><button class="ph" aria-label="Pause or play ${esc(name)}">${photo(img,name)}<span class="n">${i+1}</span>${tag?`<span class="tag">${esc(tag)}</span>`:""}</button><div class="cb"><h3>${esc(name)}</h3><div class="ln">${parts.map(p=>`<span>${esc(p)}</span>`).join("")}<b>${n} × ${esc(reps)}</b></div><p class="cue">${esc(cue)}</p><button class="tick${on?" on":""}" data-done="${key}">${on?"✓ Done":"Mark done"}</button></div></article>`;
 }
-function counts(L){const ex=exOf(L.s);const total=ex.reduce((a,e)=>a+e[1],0),dn=ex.reduce((a,e)=>a+Math.min(e[1],doneOf(L,e[0])),0);return[dn,total]}
+function counts(L){const ex=exOf(L.s);return[ex.filter(e=>isDone(L,e[0])).length,ex.length]}
 function coreBlock(L,n){return `<h3 class="coreh">Daily core <small>front, lower, sides, deep · about 8 minutes</small></h3><div class="grid">${CORE.map((e,i)=>card(e,n+i,L)).join("")}</div>`}
 function render(){
  const L=LOG[sel]||blank(),sug=suggest(sel);
  const opts=`<option value="">Choose a session…</option>${ORDER.map(s=>`<option value="${s}"${L.s===s?" selected":""}>${S[s].name}: ${esc(S[s].focus.split(",")[0].toLowerCase())}</option>`).join("")}<option value="rest"${L.s==="rest"?" selected":""}>Rest day: run only, no weights</option>`;
  let body="";
  if(S[L.s]){const[dn,total]=counts(L);
-  body=`<p class="focus">${esc(S[L.s].focus)}</p><div class="bar"><div><i id="pb" style="width:${dn/total*100}%"></i></div><small id="pt">${dn} of ${total} sets</small></div><div class="grid">${S[L.s].ex.map((e,i)=>card(e,i,L)).join("")}</div>${coreBlock(L,S[L.s].ex.length)}`}
- else if(L.s==="rest"){const[dn,total]=counts(L);body=`<div class="rest"><h3>Rest day</h3><p class="cue">No weights today. Walk your 2 km, do your daily core below, eat your protein and sleep 7–9 hours.</p></div><div class="bar"><div><i id="pb" style="width:${dn/total*100}%"></i></div><small id="pt">${dn} of ${total} sets</small></div>${coreBlock(L,0)}`}
+  body=`<p class="focus">${esc(S[L.s].focus)}</p><div class="bar"><div><i id="pb" style="width:${dn/total*100}%"></i></div><small id="pt">${dn} of ${total} exercises</small></div><div class="grid">${S[L.s].ex.map((e,i)=>card(e,i,L)).join("")}</div>${coreBlock(L,S[L.s].ex.length)}`}
+ else if(L.s==="rest"){const[dn,total]=counts(L);body=`<div class="rest"><h3>Rest day</h3><p class="cue">No weights today. Walk your 2 km, do your daily core below, eat your protein and sleep 7–9 hours.</p></div><div class="bar"><div><i id="pb" style="width:${dn/total*100}%"></i></div><small id="pt">${dn} of ${total} exercises</small></div>${coreBlock(L,0)}`}
  else body=`<div class="empty">Pick a session from the dropdown. Suggested for this day: <b>${esc(nameOf(sug))}</b>.</div>`;
  document.getElementById("main").innerHTML=`<section class="day"><div class="dh"><h2>${sel===TODAY?`Today <small>${esc(label(sel))}</small>`:esc(label(sel))}</h2><div class="pick"><select id="ses" aria-label="Session">${opts}</select>${L.s!==sug?`<button class="sug" id="sug">Suggested: <b>${esc(nameOf(sug))}</b></button>`:""}</div></div><div class="run"><button id="run" class="${L.run?"on":""}">${L.run?"✓ 2 km run done":"2 km run"}</button><label>Time <input id="rt" placeholder="12:30" value="${esc(L.rt||"")}" aria-label="Run time"></label></div>${body}<textarea id="note" placeholder="Notes: how it felt, what to change next time…" aria-label="Notes">${esc(L.note||"")}</textarea></section>`;
 }
-function progress(){const L=LOG[sel];if(!L||!exOf(L.s).length)return;const[dn,total]=counts(L);const b=document.getElementById("pb");if(b){b.style.width=dn/total*100+"%";document.getElementById("pt").textContent=`${dn} of ${total} sets`}
- for(const e of exOf(L.s)){const c=document.querySelector(`[data-card="${e[0]}"]`);if(c)c.classList.toggle("done",doneOf(L,e[0])>=e[1])}}
+function progress(){const L=LOG[sel];if(!L||!exOf(L.s).length)return;const[dn,total]=counts(L);const b=document.getElementById("pb");if(b){b.style.width=dn/total*100+"%";document.getElementById("pt").textContent=`${dn} of ${total} exercises`}
+ for(const e of exOf(L.s)){const c=document.querySelector(`[data-card="${e[0]}"]`);if(c)c.classList.toggle("done",isDone(L,e[0]))}}
 const all=()=>{strip();week();render()};
 
 document.getElementById("strip").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel=b.dataset.k;all()});
@@ -300,15 +298,11 @@ main.addEventListener("click",e=>{
  const ph=t.closest(".ph");if(ph){ph.classList.toggle("paused");return}
  const sg=t.closest("#sug");if(sg){day(sel).s=suggest(sel);persist(sel);all();return}
  if(t.id==="run"){const L=day(sel);L.run=!L.run;persist(sel);t.classList.toggle("on",L.run);t.textContent=L.run?"✓ 2 km run done":"2 km run";strip();week();return}
- if(t.dataset.add){const L=day(sel),k=t.dataset.add,n=exOf(L.s).find(x=>x[0]===k)[1];const a=L.sets[k]||(L.sets[k]=[]);while(a.length<n)a.push(["","",0]);a.push(["","",0]);persist(sel);render();return}
- if(t.dataset.f==="2"){const L=day(sel),k=t.dataset.x,j=+t.dataset.j;const a=L.sets[k]||(L.sets[k]=[]);while(a.length<=j)a.push(["","",0]);const x=a[j];
-  if(!x[2]){const r=t.parentElement.querySelectorAll("input");if(!x[0]&&r[0].placeholder){x[0]=r[0].placeholder;r[0].value=x[0]}if(!x[1]&&r[1].placeholder){x[1]=r[1].placeholder;r[1].value=x[1]}}
-  x[2]=x[2]?0:1;t.classList.toggle("on",!!x[2]);persist(sel);progress();week()}
+ if(t.dataset.done){const L=day(sel),k=t.dataset.done;L.done=L.done||{};if(L.done[k])delete L.done[k];else L.done[k]=1;const on=!!L.done[k];t.classList.toggle("on",on);t.textContent=on?"✓ Done":"Mark done";persist(sel);progress();week()}
 });
 main.addEventListener("input",e=>{const t=e.target,L=day(sel);
  if(t.id==="rt"){L.rt=t.value;persist(sel);return}
  if(t.id==="note"){L.note=t.value;persist(sel);return}
- if(t.dataset.x){const a=L.sets[t.dataset.x]||(L.sets[t.dataset.x]=[]),j=+t.dataset.j;while(a.length<=j)a.push(["","",0]);a[j][+t.dataset.f]=t.value.replace(",",".");persist(sel)}
 });
 
 document.getElementById("six").innerHTML=ORDER.map((s,i)=>`<div><b class="t-${S[s].t}">${i+1}. ${S[s].name}</b><small>${esc(S[s].focus)}</small></div>`).join("")+`<div><b class="t-rest">Rest day</b><small>After six weights days, or when you need it. Walk your 2 km.</small></div><div><b class="t-rest">Daily core</b><small>Ab generator, leg raise, side plank, plank. Every day, 2 sets each, at the end.</small></div>`;
